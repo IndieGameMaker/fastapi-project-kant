@@ -21,3 +21,4 @@ class ItmeColor(str, Enum):
 class Item(BaseModel):
     id: int
     name: str = Field(description="상품명")
+    color: ItmeColor | None = Field(default=None, description="상품 색상")
