@@ -13,7 +13,7 @@ from enum import Enum
 
 # itemColor : ItemColor
 # red/green/blue
-class ItmeColor(str, Enum):
+class ItemColor(str, Enum):
     red = "red"
     green = "green"
     blue = "blue"
@@ -21,4 +21,13 @@ class ItmeColor(str, Enum):
 class Item(BaseModel):
     id: int
     name: str = Field(description="상품명")
-    color: ItmeColor | None = Field(default=None, description="상품 색상")
+    color: ItemColor | None = Field(default=None, description="상품 색상")
+# 리스트 = [값1, 값2, ...]
+initial_items = [
+    Item(id=1, name="Item A", color=ItemColor.red),
+    Item(id=2, name="Item B", color=ItemColor.green),
+]
+
+# 딕셔너리 dict[키, 값]
+# {키: 값 for 변수 in 리스트} 딕셔너리 컴프리핸션
+prod_items : dict[int, Item] = { item.id: item for item in initial_items}
