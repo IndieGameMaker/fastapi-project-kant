@@ -46,4 +46,10 @@ def create_item(item: Item) -> Item:
 # =========================================
 @router.patch("/{item_id}", summary="상품 수정")
 def update_item(item_id:int, item: ItemUpdate) -> Item:
-    pass
+    if item_id not in prod_items:
+        raise HTTPException(status_code=404, detail="없는 아이템입니다.")
+
+    # 1. 수정할 필드만 추출
+    
+    # 2. 기존 상품을 복제(변경할 필드만 덮어쓰기)
+    # 3. 저장
