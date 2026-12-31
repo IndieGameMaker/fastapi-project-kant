@@ -17,10 +17,15 @@ def read_item(item_id : int) -> Item:
 # 상품 목록 조회 (GET)
 # =========================================
 @router.get("", summary="상품 목록 조회")
-def read_items() -> list[Item]:
+def read_items(color: ItemColor | None=None) -> list[Item]:
     items = list(prod_items.values())
-    # TODO: DB Query 조회
-    return [item for item in items]
+
+    # 색상 파라메터가 없을 때는 전체 상품 리턴
+    if color is None:
+        return items
+
+    # 색상 파라메터가 지정됐을때
+    return [item for item in items if item.color == color]
 
 # =========================================
 # 상품 등록 (POST)
