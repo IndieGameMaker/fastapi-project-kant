@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from models.item import Item, ItemColor, prod_items
+from models.item import Item, ItemColor, ItemUpdate, prod_items
 
 router = APIRouter(prefix="/items", tags=["상품"])
 
@@ -44,4 +44,6 @@ def create_item(item: Item) -> Item:
 # =========================================
 # 상품 수정 PATCH
 # =========================================
-    
+@router.patch("/{item_id}", summary="상품 수정")
+def update_item(item_id:int, item: ItemUpdate) -> Item:
+    pass
