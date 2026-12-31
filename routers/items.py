@@ -58,3 +58,14 @@ def update_item(item_id:int, item: ItemUpdate) -> Item:
 
     # 4. 수정한 데이터 반환
     return item_data
+
+# =========================================
+# 상품 삭제 DELETE
+# 204 - 성공 + 응답 본문이 없다.
+# =========================================
+@router.delete("/{item_id}", summary="상품 삭제", status_code=204)
+def delete_item(item_id: int) -> None:
+    if item_id not in prod_items:
+        raise HTTPException(status_code=404, detail="없는 아이템입니다.")
+
+    del prod_items[item_id]
