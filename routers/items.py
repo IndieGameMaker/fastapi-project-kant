@@ -41,4 +41,7 @@ def create_item(item: Item) -> Item:
     prod_items[item.id] = item
     return item
 
+# =========================================
+# 상품 수정 PATCH
+# =========================================
     
