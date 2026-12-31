@@ -50,6 +50,11 @@ def update_item(item_id:int, item: ItemUpdate) -> Item:
         raise HTTPException(status_code=404, detail="없는 아이템입니다.")
 
     # 1. 수정할 필드만 추출
-    
+    update_data = item.model_dump(exclude_unset=True)
     # 2. 기존 상품을 복제(변경할 필드만 덮어쓰기)
+    item_data = prod_items[item_id].model_copy(update=update_data)
     # 3. 저장
+    prod_items[item_id] = item_data
+
+    # 4. 수정한 데이터 반환
+    return item_data
