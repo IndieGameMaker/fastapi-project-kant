@@ -7,11 +7,12 @@ app = FastAPI(title="상품 API")
 # GET 메서드 
 # 데코레이터 문법
 # URL 경로 / -> 서버의 루트 경로
+# http://127.0.0.1:8000/
 @app.get("/")
 def root():
     return {"message": "Hello World"}
 
-# http://127.0.0.1/ping
+# http://127.0.0.1:8000/ping
 @app.get("/ping")
 def check_server():
     return {"status": "pong"}

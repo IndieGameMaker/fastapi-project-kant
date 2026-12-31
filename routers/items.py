@@ -23,3 +23,18 @@ def read_item(item_id : int) -> Item:
 def sum_price(item_id: int, price: int = 1000, qty: int = 1):
     return {"sum_price": price * qty}
 
+# =========================================
+# 상품 등록 (POST)
+# =========================================
+# prefix="/items"
+# http://localhost:8000/items
+@router.post("", summary="상품 등록", status_code=201)
+def create_item(item: Item) -> Item:
+    if item.id in prod_items:
+        raise HTTPException(status_code=400, detail="이미 등록된 상품입니다.")
+
+    # 딕셔너리[키] = 값  (수정, 추가) - Subscription 문법
+    prod_items[item.id] = item
+    return item
+
+    
