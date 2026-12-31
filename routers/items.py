@@ -4,10 +4,7 @@ from models.item import Item, ItemColor, prod_items
 router = APIRouter(prefix="/items", tags=["상품"])
 
 # =========================================
-# 경로 데코레이터
-# http://127.0.0.1:8000/items/123
-# 쿼리 매개변수 q : query
-# http://127.0.0.1:8000/items/123?q=abc&price=20000
+# 상품 개별 조회 (GET)
 # =========================================
 @router.get("/{item_id}", summary="개별 상품 조회")
 def read_item(item_id : int) -> Item:
@@ -16,12 +13,13 @@ def read_item(item_id : int) -> Item:
 
     return prod_items[item_id]
 
-# 퀴즈 - 1
-# 상품Id, 가격, 수량를 입력받아서 합계금액을 반환 라우터(GET 메서드)
-# http://localhost:8000/items/order/1234?price=1000&qty=5
-@router.get("/order/{item_id}")
-def sum_price(item_id: int, price: int = 1000, qty: int = 1):
-    return {"sum_price": price * qty}
+# =========================================
+# 상품 목록 조회 (GET)
+# =========================================
+@router.get("", summary="상품 목록 조회")
+def read_items() -> list[Item]:
+    # TODO: DB Query 조회
+    return [item for item in prod_items]
 
 # =========================================
 # 상품 등록 (POST)
