@@ -18,8 +18,9 @@ def read_item(item_id : int) -> Item:
 # =========================================
 @router.get("", summary="상품 목록 조회")
 def read_items() -> list[Item]:
+    items = list(prod_items.values())
     # TODO: DB Query 조회
-    return [item for item in prod_items]
+    return [item for item in items]
 
 # =========================================
 # 상품 등록 (POST)
