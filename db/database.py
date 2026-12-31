@@ -12,3 +12,13 @@ load_dotenv()
 
 # 환경변수에서 데이터베이스 접속 주소를 로딩
 DATABASE_URL = os.environ["DATABASE_URL"]
+
+# ==============================================
+# PostgreSQL 접속
+# ==============================================
+def get_connection():
+    return psycopg.connect(
+        DATABASE_URL, 
+        row_factory=dict_row, 
+        connect_timeout=5,
+        )
